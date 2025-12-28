@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: omnimonitor-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: omnimonitor-backend
+  template:
+    metadata:
+      labels:
+        app: omnimonitor-backend
+    spec:
+      containers:
+        - name: backend
+          image: omnimonitor-backend:latest
+          ports:
+            - containerPort: 8000

@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: omnimonitor-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: omnimonitor-frontend
+  template:
+    metadata:
+      labels:
+        app: omnimonitor-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: omnimonitor-frontend:latest
+          ports:
+            - containerPort: 5173

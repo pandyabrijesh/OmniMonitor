@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  backend:
+    image: omnimonitor-backend:local
+    build: ../../backend
+    ports:
+      - "8000:8000"
+  frontend:
+    image: omnimonitor-frontend:local
+    build: ../../frontend
+    ports:
+      - "5173:5173"
